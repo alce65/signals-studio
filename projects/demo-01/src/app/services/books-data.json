@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "title": "Neuromante",
+    "author": "William Gibson",
+    "rating": 5
+  },
+  {
+    "id": 2,
+    "title": "Snow Crash",
+    "author": "Neal Stephenson",
+    "rating": 4
+  },
+  {
+    "id": 3,
+    "title": "El fin de la infancia",
+    "author": "Arthur C. Clarke",
+    "rating": 3
+  },
+  {
+    "id": 4,
+    "title": "La máquina diferencial",
+    "author": "William Gibson y Bruce Sterling",
+    "rating": 4
+  },
+  {
+    "id": 5,
+    "title": "Altered Carbon",
+    "author": "Richard K. Morgan",
+    "rating": 5
+  },
+  {
+    "id": 6,
+    "title": "El juego de Ender",
+    "author": "Orson Scott Card",
+    "rating": 4
+  },
+  {
+    "id": 7,
+    "title": "La naranja mecánica",
+    "author": "Anthony Burgess",
+    "rating": 3
+  },
+  {
+    "id": 8,
+    "title": "El hombre en el castillo",
+    "author": "Philip K. Dick",
+    "rating": 5
+  },
+  {
+    "id": 9,
+    "title": "Ubik",
+    "author": "Philip K. Dick",
+    "rating": 4
+  },
+  {
+    "id": 10,
+    "title": "El juego de Ender: La voz de los muertos",
+    "author": "Orson Scott Card",
+    "rating": 3
+  }
+]

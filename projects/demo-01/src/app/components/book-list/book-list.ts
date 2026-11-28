@@ -8,13 +8,7 @@ import { JsonPipe } from '@angular/common';
   imports: [Rating, JsonPipe],
   selector: 'alc-book-list',
   styles: `
-    input {
-      padding: 0.5rem;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      margin-bottom: 1rem;
-      width: 100%;
-    }
+
     ul {
       list-style: none;
       padding: 0;
@@ -32,9 +26,7 @@ import { JsonPipe } from '@angular/common';
     }
   `,
   template: `
-    <div class="filter">
-      <input type="text" placeholder="Search..." />
-    </div>
+
     <ul>
       @for (item of books(); track item.id) {
         <li>

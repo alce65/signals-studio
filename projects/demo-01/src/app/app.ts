@@ -1,8 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, model, signal } from '@angular/core';
 import { BookList } from './components/book-list/book-list';
+import { BookFilter } from './components/book-filter/book-filter';
 
 @Component({
-  imports: [BookList],
+  imports: [BookList, BookFilter],
   selector: 'alc-root',
   styles: `
     :host {
@@ -15,12 +16,16 @@ import { BookList } from './components/book-list/book-list';
     h1 {
       text-align: center;
     }
+
   `,
   template: `
     <h1>{{ title() }}</h1>
+    <alc-book-filter [(filter)]="filter" />
+    <p> Filter: {{ filter() }}</p>
     <alc-book-list />
   `,
 })
 export class App {
   protected readonly title = signal('Books');
+  protected readonly filter = model<string>('');
 }

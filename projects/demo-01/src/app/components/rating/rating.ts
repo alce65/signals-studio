@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, model, output } from '@angular/core';
 import { ValidRating } from '../../types/book';
 
 @Component({
@@ -50,10 +50,18 @@ export class Rating {
 
   // versión utilizando signal queries
 
-  readonly rating = input.required<ValidRating>();
-  protected readonly ratingChange = output<ValidRating>();
+  // readonly rating = input.required<ValidRating>();
+  // protected readonly ratingChange = output<ValidRating>();
+
+  // protected updateRating(value: number) {
+  //   this.ratingChange.emit(value as ValidRating);
+  // }
+
+  // versión utilizando signal model
+
+  readonly rating = model.required<ValidRating>();
 
   protected updateRating(value: number) {
-    this.ratingChange.emit(value as ValidRating);
+    this.rating.set(value as ValidRating);
   }
 }

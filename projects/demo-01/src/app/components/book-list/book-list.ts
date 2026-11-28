@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { Books } from '../../services/books';
 import { Book } from '../../types/book';
 import { Rating } from '../rating/rating';
@@ -8,7 +8,6 @@ import { JsonPipe } from '@angular/common';
   imports: [Rating, JsonPipe],
   selector: 'alc-book-list',
   styles: `
-
     ul {
       list-style: none;
       padding: 0;
@@ -26,9 +25,8 @@ import { JsonPipe } from '@angular/common';
     }
   `,
   template: `
-
     <ul>
-      @for (item of books(); track item.id) {
+      @for (item of filteredBooks(); track item.id) {
         <li>
           <p>{{ item.title }}</p>
           <!-- <alc-rating [rating]="item.rating" (ratingChange)="item.rating = $event"/> -->
@@ -40,9 +38,16 @@ import { JsonPipe } from '@angular/common';
   `,
 })
 export class BookList {
+  readonly filter = input.required({
+    transform: (value: string) => value.toLowerCase(),
+  });
+
   readonly #bookService = inject(Books);
 
   protected readonly books = signal<Book[]>([]);
+  protected readonly filteredBooks = computed(() => {
+    return this.books().filter((book) => book.title.toLowerCase().includes(this.filter()));
+  });
 
   constructor() {
     this.#bookService.getBooks().subscribe((books) => {

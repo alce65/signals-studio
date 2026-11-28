@@ -22,7 +22,7 @@ import { BookFilter } from './components/book-filter/book-filter';
     <h1>{{ title() }}</h1>
     <alc-book-filter [(filter)]="filter" />
     <p> Filter: {{ filter() }}</p>
-    <alc-book-list />
+    <alc-book-list [filter]="filter()" />
   `,
 })
 export class App {

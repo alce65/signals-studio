@@ -1,14 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { CartItem } from './components/cart-item/cart-item';
+import { Cart } from './components/cart/cart';
 
 @Component({
-  imports: [RouterOutlet, CartItem],
+  imports: [RouterOutlet, Cart],
   selector: 'alc-root',
   styles: [],
   template: `
     <h1>Hello, {{ title() }}</h1>
-    <alc-cart-item />
+    <alc-cart/>
 
     <router-outlet />
   `,

@@ -1,10 +1,5 @@
-import { Component, computed, effect, signal } from '@angular/core';
-
-interface Item {
-  id: number;
-  name: string;
-  price: number;
-}
+import { Component, computed, effect, model } from '@angular/core';
+import { Item } from '../cart/cart';
 
 @Component({
   imports: [],
@@ -67,8 +62,8 @@ interface Item {
   `,
 })
 export class CartItem {
-  protected readonly item = signal<Item>({ id: 1, name: 'Ejemplo de producto', price: 10 });
-  protected readonly quantity = signal(1);
+  public readonly item = model.required<Item>();
+  public readonly quantity = model.required<number>();
   protected readonly total = computed(() => this.item().price * this.quantity());
 
   protected changeQuantity(delta = 0): void {
@@ -78,6 +73,7 @@ export class CartItem {
       this.quantity.update((current) => Math.max(1, current + delta));
     }
   }
+
 
   private readonly logger = effect(() =>
     console.log(

@@ -2,7 +2,7 @@
 
 Creadas a partir de [Angular Signals](https://www.youtube.com/playlist?list=PLBqrlkx-BiYlYZcku_bLPMiFHmfbji5x9) Lista sde YouTube de Combinatoria
 
-## Demo 01
+## Demo 01 - Lista de libros
 
 ```shell
 ng g app demo-01 --style css --ssr false -t -s -p alc
@@ -19,7 +19,7 @@ Se utilizan:
 - input() - InputSignal
 - output() - OutputEmitterRef
 
-## Demo 02
+## Demo 02 - Carrito de compra
 
 ```shell
 ng g app demo-02 --style css --ssr false -t -s -p alc
@@ -32,3 +32,18 @@ Se utilizan
 - signal() - WritableSignal
 - computed() - Signal
 - effect() - EffectRef
+
+Se añade una lista de items, que utilizará el componente anterior, y se calcula el precio total del carrito.
+
+Se utiliza también
+
+- model() - ModelSignal
+
+
+## Demo 03 - PokeDesk
+
+```shell
+ng g app demo-03 --style css --ssr false -t -s -p alc
+```
+
+Api: [https://pokeapi.co/](https://pokeapi.co/)

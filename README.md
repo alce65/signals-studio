@@ -68,3 +68,11 @@ El problema es que cada vez que se hace click en el botón, se vuelve a invocar 
 3. Un pipe que se invoca desde la vista
 
 En los casos 2 y 3, al hacer click en el botón, no se recalcula el array de nombres, ya que no ha cambiado.
+
+## Demo 05 - Signal form with custom validators
+
+```shell
+ng g app demo-05 --style css --ssr false -t -s -p alc
+```
+
+En un formulario de registro añadimos un campo de confirmación de contraseña, y un validador personalizado que comprueba que la contraseña y la confirmación son iguales.

@@ -19,6 +19,54 @@ Se utilizan:
 - input() - InputSignal
 - output() - OutputEmitterRef
 
+## Deploy
+
+Se puede desplegar la aplicación en GitHub Pages, comenzando con la  instalación del schematic angular-cli-ghpages (No funciona correctamente la instalación seleccionada desde el comando ng deploy):
+
+```shell
+ ng add angular-cli-ghpages --project demo-01
+ ```
+
+ El resultado es la instalación y el registro de la dependencia en package.json, y la adición de la configuración en angular.json, que se puede comprobar con el comando:
+
+```shell
+ng config projects.demo-01.architect.deploy
+```
+
+El valor devuelto será:
+
+```
+{
+  "builder": "angular-cli-ghpages:deploy"
+}
+```
+
+Se puede modificar añadiendo configuración adicional, por ejemplo para establecer la base de la url de la aplicación:
+
+```json
+{
+  "builder": "angular-cli-ghpages:deploy",
+  "options": {
+    "baseHref": "/signals-studio/"
+  }
+}
+```
+
+Para desplegar la aplicación en GitHub Pages, se ejecuta el comando:
+
+```shell
+ng deploy demo-01
+```
+
+Si no se ha indicado en la configuración de angular.json la base de la url, se puede indicar en el comando:
+
+```shell
+ng deploy demo-01 --base-href=/signals-studio/
+```
+
+El resultado es el despliegue de la aplicación en la url: [https://usuario/signals-studio](https://alce65.github.io/signals-studio) (reemplazando usuario por el nombre de usuario de GitHub), para lo que GitHub Pages utiliza la rama gh-pages del repositorio, que se crea automáticamente al ejecutar el comando ng deploy.
+
+
 ## Demo 02 - Carrito de compra
 
 ```shell

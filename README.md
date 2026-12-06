@@ -19,7 +19,7 @@ Se utilizan:
 - input() - InputSignal
 - output() - OutputEmitterRef
 
-## Deploy
+## Deploy Demo-01
 
 Se puede desplegar la aplicación en GitHub Pages, comenzando con la  instalación del schematic angular-cli-ghpages (No funciona correctamente la instalación seleccionada desde el comando ng deploy):
 
@@ -87,6 +87,72 @@ Se utiliza también
 
 - model() - ModelSignal
 
+## Deploy Demo-02
+
+Se puede desplegar la aplicación en **Netlify**, creando un proyecto nuevo en Netlify enlazado con el repositorio de GitHub, y configurando:
+
+- nombre del proyecto (signalsDemo02)
+- la rama a desplegar (main), 
+- Netlify detecta automáticamente que se trata de una aplicación Angular
+- base directory: (nada)
+- comando de build (ng build demo-02 --project demo-02) 
+- carpeta de salida (dist/demo-02/browser). 
+
+Además, en workspaces con múltiples proyectos, es necesario añadir una variable de entorno en Netlify con el nombre ANGULAR_PROJECT y el valor demo-02, para que Netlify pueda ejecutar correctamente el comando de build.
+
+Desde **Angular** el proceso de despliegue comienza con la instalación del schematic angular-cli-netlify (No funciona correctamente la instalación seleccionada desde el comando ng deploy)
+
+Antes de ejecutar el comando, 
+
+- se modifica el archivo angular.json para añadir la opción outputPath en la configuración de build del proyecto demo-02, con el valor dist/demo-02/browser, que es la carpeta de salida que se ha configurado en Netlify.
+
+En caso contrario, al ejecutar el comando ng deploy demo-02, se obtiene el error:
+
+```
+Error: Cannot read the output path(architect.build.options.outputPath) of the Angular project "demo-02" in angular.json
+```
+
+- se deben añadir las variables de entorno en el archivo .env, con los valores del ProjectID (SITE ID) y Personal Access Token, que se pueden obtener en la configuración del proyecto en Netlify.
+
+```shell
+ng add @netlify-builder/deploy --project demo-02 --netlify-token <PersonalAccessToken> --site-id <ProjectID>
+```
+
+ El resultado es la instalación y el registro de la dependencia en package.json, y la adición de la configuración en angular.json, que se puede comprobar con el comando:
+
+```shell
+ng config projects.demo-02.architect.deploy
+```
+
+El valor devuelto será:
+
+{
+  "builder": "@netlify-builder/deploy:deploy",
+  "options": {
+    "outputPath": "dist/demo-02/browser",
+    "netlifyToken": "nfp_c3GB7AFk6E8fF3fFdG11794Q2YM5DxTicbc1",
+    "siteId": "62389b93-a388-4676-abd9-4c0734d5e369"
+  }
+}
+
+Sustituimos el valor de netlifyToken y siteId por un placeholder
+
+```json
+{
+  
+  "builder": "@netlify-builder/deploy:deploy",
+  "options": {
+    "outputPath": "dist/demo-02/browser",
+    "netlifyToken": "<PersonalAccessToken>",
+    "siteId": "<ProjectID
+}
+```
+
+Completamos el comando de despliegue con los valores reales y lo guardamos en un archivo que no se incluye en el repositorio de GitHub, para poder ejecutarlo posteriormente:
+
+```shell
+ng deploy demo-02 --netlify-token <PersonalAccessToken> --site-id <ProjectID>
+```
 
 ## Demo 03 - PokeDesk
 

@@ -96,6 +96,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "outputPath": "dist/demo-02/browser",
             "browser": "projects/demo-02/src/main.ts",
             "tsConfig": "projects/demo-02/tsconfig.app.json",
             "assets": [
@@ -144,6 +145,14 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        },
+        "deploy": {
+          "builder": "@netlify-builder/deploy:deploy",
+          "options": {
+            "outputPath": "dist/demo-02/browser",
+            "netlifyToken": "<Personal Access Token>",
+            "siteId": "<Project ID>"
+          }
         }
       }
     },

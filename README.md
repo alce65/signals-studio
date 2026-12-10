@@ -104,7 +104,7 @@ Desde **Angular** el proceso de despliegue comienza con la instalación del sche
 
 Antes de ejecutar el comando, 
 
-- se modifica el archivo angular.json para añadir la opción outputPath en la configuración de build del proyecto demo-02, con el valor dist/demo-02/browser, que es la carpeta de salida que se ha configurado en Netlify.
+- se modifica el archivo angular.json para añadir la opción outputPath en la configuración de build del proyecto demo-02, con el valor `dist/demo-02`, que es la carpeta de salida que se ha configurado en Netlify.
 
 En caso contrario, al ejecutar el comando ng deploy demo-02, se obtiene el error:
 
@@ -129,7 +129,7 @@ El valor devuelto será:
 {
   "builder": "@netlify-builder/deploy:deploy",
   "options": {
-    "outputPath": "dist/demo-02/browser",
+    "outputPath": "dist/demo-02",
     "netlifyToken": "nfp_c3GB7AFk6E8fF3fFdG11794Q2YM5DxTicbc1",
     "siteId": "62389b93-a388-4676-abd9-4c0734d5e369"
   }
@@ -142,7 +142,7 @@ Sustituimos el valor de netlifyToken y siteId por un placeholder
   
   "builder": "@netlify-builder/deploy:deploy",
   "options": {
-    "outputPath": "dist/demo-02/browser",
+    "outputPath": "dist/demo-02",
     "netlifyToken": "<PersonalAccessToken>",
     "siteId": "<ProjectID
 }
@@ -183,6 +183,18 @@ El problema es que cada vez que se hace click en el botón, se vuelve a invocar 
 
 En los casos 2 y 3, al hacer click en el botón, no se recalcula el array de nombres, ya que no ha cambiado.
 
+## Deploy Demo-04
+
+Se puede desplegar la aplicación en **Netlify**, creando un proyecto nuevo en Netlify enlazado con el repositorio de GitHub, y configurando:
+
+- nombre del proyecto: `signalsDemo04`
+- la rama a desplegar: `main`, 
+- Netlify detecta automáticamente que se trata de una aplicación Angular
+- base directory: (nada)
+- comando de build: `npm run build demo-04` (= ng build --project demo-04) 
+- carpeta de salida: `dist/demo-04/browser`. 
+- Variable de entorno en Netlify: `ANGULAR_PROJECT=demo-04` 
+
 ## Demo 05 - Signal form with custom validators
 
 ```shell
@@ -190,3 +202,16 @@ ng g app demo-05 --style css --ssr false -t -s -p alc
 ```
 
 En un formulario de registro añadimos un campo de confirmación de contraseña, y un validador personalizado que comprueba que la contraseña y la confirmación son iguales.
+
+Queda pendiente añadir un validador personalizado asíncrono que compruebe que el nombre de usuario no está ya registrado en la base de datos.
+
+## Demo 06 - Tabs accesible (Angular Aria)
+
+```shell
+ng g app demo-06 --style css --ssr false -t -s -p alc
+git add .
+git commit -m "Add demo-06, Tabs project accesible with Angular Aria)"
+ng g c components/tabs --project demo-06 
+```
+
+Creamos un componente de tabs accesible, siguiendo las recomendaciones de Angular Aria, y utilizando señales para gestionar el estado del tab activo.

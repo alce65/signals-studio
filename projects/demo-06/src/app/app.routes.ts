@@ -10,4 +10,8 @@ export const routes: Routes = [
     path: '1',
     loadComponent: () => import('./components/tabs/tabs').then((m) => m.Tabs),
   },
+  {
+    path: '2',
+    loadComponent: () => import('./components/tabs-accessible/tabs-accessible').then((m) => m.TabsAccessible),
+  },
 ];

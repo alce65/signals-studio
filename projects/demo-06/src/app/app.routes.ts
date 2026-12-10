@@ -14,4 +14,8 @@ export const routes: Routes = [
     path: '2',
     loadComponent: () => import('./components/tabs-accessible/tabs-accessible').then((m) => m.TabsAccessible),
   },
+  {
+    path: '3',
+    loadComponent: () => import('./components/tabs-aria/tabs-aria').then((m) => m.TabsAria),
+  },
 ];
